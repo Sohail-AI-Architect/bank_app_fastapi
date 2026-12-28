@@ -2,7 +2,7 @@
 
 # Bank API — FastAPI
 
-**A security-hardened banking API demo with hashed PINs, short-lived bearer tokens, exact integer-cent accounting, and a thread-safe in-memory ledger.**
+**Explore authenticated transfers and exact balances through a local FastAPI banking simulation.**
 
 [![CI](https://github.com/Sohail-AI-Architect/bank_app_fastapi/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/bank_app_fastapi/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -15,6 +15,12 @@
 </div>
 
 ---
+
+## What to try
+
+Open the local interactive docs, authenticate with a sample account and transfer a small amount. Check both balances, then test an overdraft. State is process-local and temporary.
+
+[Inspect CI runs](https://github.com/Sohail-AI-Architect/bank_app_fastapi/actions)
 
 ## Overview
 
@@ -145,6 +151,18 @@ curl -sS -X POST http://127.0.0.1:8000/bank-transfer \
 - **Names are trimmed and bounded.** Account and recipient names are stripped of surrounding whitespace and limited to 64 characters; matching is case-sensitive.
 
 ---
+
+<details>
+<summary>Blank configuration checklist</summary>
+
+Copy only the settings you need into local environment files. Keep credentials outside Git.
+
+| Template | Variable | Local value |
+| --- | --- | --- |
+| [.env.example](.env.example) | `BANK_JWT_SECRET` | |
+| [.env.example](.env.example) | `BANK_TOKEN_TTL_SECONDS` | |
+
+</details>
 
 ## Quick Start
 
